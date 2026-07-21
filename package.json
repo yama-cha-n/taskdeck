@@ -1,0 +1,24 @@
+{
+  "name": "taskdeck",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "watch": "node build.mjs --watch",
+    "test": "esbuild test/state.test.ts --bundle --format=esm --platform=node --external:node:* --outfile=dist-test/state.test.mjs --log-level=warning && node --test dist-test/state.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.280",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "prettier": "^3.9.5",
+    "typescript": "^5.6.0"
+  }
+}

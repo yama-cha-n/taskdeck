@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskDeck</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header>
+      <div class="new-task">
+        <input id="new-task-name" type="text" placeholder="New task name…" autocomplete="off" />
+        <button id="new-task-btn" class="btn btn-primary">＋</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>Tasks</h2>
+        <div id="task-list"></div>
+      </section>
+
+      <section id="unassigned-section" hidden>
+        <h2>Ungrouped tabs</h2>
+        <div id="unassigned-list"></div>
+      </section>
+
+      <details id="template-section" hidden>
+        <summary class="section-head"><h2>Templates</h2></summary>
+        <div id="template-list"></div>
+      </details>
+
+      <details id="done-section" hidden>
+        <summary class="section-head"><h2>Archive</h2></summary>
+        <input
+          id="archive-search"
+          type="search"
+          placeholder="Search by task, URL, or title…"
+          autocomplete="off"
+        />
+        <div id="done-list"></div>
+      </details>
+    </main>
+
+    <div id="status" role="alert" title="Click to dismiss" hidden></div>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
